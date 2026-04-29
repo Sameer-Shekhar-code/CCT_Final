@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriMarket - Smart Agriculture Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Infrastructure Info Header -->
+    <div class="server-info" id="server-info">
+        <span><i class="icon">🌿</i> Processing on Node: <strong id="ec2-id">__EC2_INSTANCE_ID__</strong></span>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="logo">Agri<span>Market</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#register">Farmer Registration</a></li>
+            <li><a href="#marketplace">Marketplace</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Harvest Season is Here! <span>Sell Globally.</span></h1>
+            <p>Join thousands of farmers experiencing high demand this harvest season. Register and list your fresh produce directly to buyers.</p>
+            <button class="btn-primary btn-large" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Start Selling</button>
+        </div>
+    </header>
+
+    <!-- Farmer Registration Section -->
+    <section id="register" class="section">
+        <div class="section-header">
+            <h2>Farmer Registration</h2>
+            <p>Create your verified farmer profile to start listing products.</p>
+        </div>
+        <div class="form-container">
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="farmer-name">Full Name</label>
+                    <input type="text" id="farmer-name" required placeholder="e.g., John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="farm-name">Farm Name</label>
+                    <input type="text" id="farm-name" required placeholder="e.g., Green Valley Farms">
+                </div>
+                <div class="form-group">
+                    <label for="location">Region/Location</label>
+                    <input type="text" id="location" required placeholder="e.g., Midwest">
+                </div>
+                <button type="submit" class="btn-primary w-100">Register as Farmer</button>
+            </form>
+            <div id="registration-success" class="hidden alert-success">Registration successful! Welcome to AgriMarket.</div>
+        </div>
+    </section>
+
+    <!-- Product Selling Portal -->
+    <section id="marketplace" class="section bg-light">
+        <div class="section-header">
+            <h2>Product Selling Portal</h2>
+            <p>List your harvest and view current market listings.</p>
+        </div>
+        
+        <div class="marketplace-container">
+            <!-- Add Product Form -->
+            <div class="add-product-panel">
+                <h3>List a New Product</h3>
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label for="product-name">Product Category</label>
+                        <select id="product-name" required>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Corn">Corn</option>
+                            <option value="Soybeans">Soybeans</option>
+                            <option value="Tomatoes">Fresh Tomatoes</option>
+                            <option value="Apples">Apples</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-qty">Quantity (Tons)</label>
+                        <input type="number" id="product-qty" min="1" required placeholder="e.g., 50">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price per Ton ($)</label>
+                        <input type="number" id="product-price" min="1" required placeholder="e.g., 200">
+                    </div>
+                    <button type="submit" class="btn-secondary w-100">List Product</button>
+                </form>
+            </div>
+
+            <!-- Product Listings -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AgriMarket. Designed for High-Traffic Harvest Seasons.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
